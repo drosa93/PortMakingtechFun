@@ -12,7 +12,6 @@ export default function FeaturedProjects({
   projects,
   count = 4,
 }: FeaturedProjectsProps) {
-  const featured = projects.filter((p) => p.featured).slice(0, count);
 
   // Animation variants for each project card
   const cardVariants = {
@@ -52,7 +51,7 @@ export default function FeaturedProjects({
           exit="hidden"
           transition={{ staggerChildren: 0.2 }}
         >
-          {featured.map((project) => (
+          {projects.map((project) => (
             <motion.div
               key={project.id}
               variants={cardVariants}
